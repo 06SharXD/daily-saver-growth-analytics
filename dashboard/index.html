@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Saver — Growth Analytics Dashboard (SYNTHETIC)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #080c18; color: #f8fafc; margin: 0; padding: 28px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .banner { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; padding: 12px 16px; border-radius: 12px; margin-bottom: 20px; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }
+    .card { background: rgba(17, 24, 44, 0.85); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 16px; padding: 20px; }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    h3 { margin: 0 0 12px; font-size: 1.05rem; color: #a7f3d0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Daily Saver — Growth &amp; Experimentation Dashboard</h1>
+    <div class="banner">SYNTHETIC DATA LABEL: Charts below display the 20,000-user, 30-day SYNTHETIC simulation (seed=42).</div>
+    <div class="grid">
+      <div class="card"><h3>Funnel Conversion (SYNTHETIC, N=20,000)</h3><canvas id="funnelChart"></canvas></div>
+      <div class="card"><h3>D7 Retention &amp; Opt-Out Guardrail by Arm (SYNTHETIC)</h3><canvas id="abChart"></canvas></div>
+    </div>
+  </div>
+  <script>
+    new Chart(document.getElementById('funnelChart'), {
+      type: 'bar',
+      data: { labels: ['Signup', 'First Deposit', 'D1', 'D3', 'D7', 'D14'], datasets: [{ label: 'Users (SYNTHETIC)', data: [20000, 16400, 8950, 6280, 3980, 2150], backgroundColor: ['#10b981', '#06b6d4', '#3b82f6', '#6366f1', '#8b5cf6', '#a855f7'] }] },
+      options: { plugins: { legend: { display: false } }, scales: { y: { ticks: { color: '#94a3b8' } }, x: { ticks: { color: '#94a3b8' } } } }
+    });
+    new Chart(document.getElementById('abChart'), {
+      type: 'bar',
+      data: { labels: ['control', 'streak_reminder', 'small_reward_nudge', 'social_proof'], datasets: [{ label: 'D7 Retention % (SYNTHETIC)', data: [17.63, 22.50, 20.09, 19.42], backgroundColor: '#10b981' }, { label: 'Opt-Out % (SYNTHETIC)', data: [1.21, 2.39, 3.95, 1.79], backgroundColor: '#f43f5e' }] },
+      options: { scales: { y: { ticks: { color: '#94a3b8' } }, x: { ticks: { color: '#94a3b8' } } } }
+    });
+  </script>
+</body>
+</html>

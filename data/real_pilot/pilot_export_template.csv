@@ -1,0 +1,1 @@
+event_id,anon_id,event_name,timestamp_utc,tz_offset_minutes,platform,app_version,is_offline_queued,experiment_arm,amount_virtual,streak_count

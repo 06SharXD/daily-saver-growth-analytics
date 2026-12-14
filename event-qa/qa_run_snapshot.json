@@ -1,0 +1,195 @@
+{
+  "results": [
+    {
+      "id": "QA-01",
+      "name": "User init assigns anonymous ID and experiment arm",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    },
+    {
+      "id": "QA-02",
+      "name": "app_open fires with valid schema",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    },
+    {
+      "id": "QA-03",
+      "name": "signup fires with daily_goal_virtual",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    },
+    {
+      "id": "QA-04",
+      "name": "first_deposit_virtual & streak_continued fire on Day 1 deposit",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    },
+    {
+      "id": "QA-05",
+      "name": "streak_broken fires when skipping >= 2 days before next deposit",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    },
+    {
+      "id": "QA-06",
+      "name": "notification_received and notification_clicked fire with variant & channel",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    },
+    {
+      "id": "QA-07",
+      "name": "withdraw_virtual fires with positive amount_virtual",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    },
+    {
+      "id": "QA-08",
+      "name": "Duplicate event_id is ignored (idempotency check)",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    },
+    {
+      "id": "QA-09",
+      "name": "Missing required property (amount_virtual) is rejected with 400",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    },
+    {
+      "id": "QA-10",
+      "name": "Wrong property type (string instead of number) is rejected with 400",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    },
+    {
+      "id": "QA-11",
+      "name": "Offline queued event replays with original timestamp and flag=1",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    },
+    {
+      "id": "QA-12",
+      "name": "Non-UTC timestamp (missing Z) and out-of-range timezone are rejected",
+      "status": "PASS",
+      "detail": "Verified against live Express + SQLite"
+    }
+  ],
+  "exported_events": [
+    {
+      "id": 1,
+      "event_id": "evt_qa_app_open_1",
+      "anon_id": "usr_qa_test_001",
+      "event_name": "app_open",
+      "timestamp_utc": "2026-12-15T08:00:00.000Z",
+      "tz_offset_minutes": 330,
+      "platform": "web",
+      "app_version": "1.0.0",
+      "is_offline_queued": 0,
+      "properties_json": "{\"returning_user\":false,\"experiment_arm\":\"control\"}",
+      "received_at_utc": "2026-12-14T20:30:21.723Z"
+    },
+    {
+      "id": 2,
+      "event_id": "evt_qa_signup_1",
+      "anon_id": "usr_qa_test_001",
+      "event_name": "signup",
+      "timestamp_utc": "2026-12-15T08:00:05.000Z",
+      "tz_offset_minutes": 330,
+      "platform": "web",
+      "app_version": "1.0.0",
+      "is_offline_queued": 0,
+      "properties_json": "{\"daily_goal_virtual\":100,\"experiment_arm\":\"control\"}",
+      "received_at_utc": "2026-12-14T20:30:21.727Z"
+    },
+    {
+      "id": 3,
+      "event_id": "evt_qa_first_dep_1",
+      "anon_id": "usr_qa_test_001",
+      "event_name": "first_deposit_virtual",
+      "timestamp_utc": "2026-12-15T08:01:00.000Z",
+      "tz_offset_minutes": 330,
+      "platform": "web",
+      "app_version": "1.0.0",
+      "is_offline_queued": 0,
+      "properties_json": "{\"amount_virtual\":100}",
+      "received_at_utc": "2026-12-14T20:30:21.733Z"
+    },
+    {
+      "id": 4,
+      "event_id": "evt_qa_streak_cont_1",
+      "anon_id": "usr_qa_test_001",
+      "event_name": "streak_continued",
+      "timestamp_utc": "2026-12-15T08:01:01.000Z",
+      "tz_offset_minutes": 330,
+      "platform": "web",
+      "app_version": "1.0.0",
+      "is_offline_queued": 0,
+      "properties_json": "{\"streak_count\":1,\"amount_virtual\":100}",
+      "received_at_utc": "2026-12-14T20:30:21.736Z"
+    },
+    {
+      "id": 5,
+      "event_id": "evt_qa_streak_broken_1",
+      "anon_id": "usr_qa_test_001",
+      "event_name": "streak_broken",
+      "timestamp_utc": "2026-12-18T09:00:00.000Z",
+      "tz_offset_minutes": 330,
+      "platform": "web",
+      "app_version": "1.0.0",
+      "is_offline_queued": 0,
+      "properties_json": "{\"previous_streak\":1,\"reset_to\":1}",
+      "received_at_utc": "2026-12-14T20:30:21.741Z"
+    },
+    {
+      "id": 6,
+      "event_id": "evt_qa_notif_rx_1",
+      "anon_id": "usr_qa_test_001",
+      "event_name": "notification_received",
+      "timestamp_utc": "2026-12-18T18:00:00.000Z",
+      "tz_offset_minutes": 330,
+      "platform": "web",
+      "app_version": "1.0.0",
+      "is_offline_queued": 0,
+      "properties_json": "{\"variant\":\"streak_reminder\",\"channel\":\"in_app\",\"notification_id\":\"n_1\"}",
+      "received_at_utc": "2026-12-14T20:30:21.745Z"
+    },
+    {
+      "id": 7,
+      "event_id": "evt_qa_notif_clk_1",
+      "anon_id": "usr_qa_test_001",
+      "event_name": "notification_clicked",
+      "timestamp_utc": "2026-12-18T18:00:12.000Z",
+      "tz_offset_minutes": 330,
+      "platform": "web",
+      "app_version": "1.0.0",
+      "is_offline_queued": 0,
+      "properties_json": "{\"variant\":\"streak_reminder\",\"channel\":\"in_app\",\"notification_id\":\"n_1\"}",
+      "received_at_utc": "2026-12-14T20:30:21.749Z"
+    },
+    {
+      "id": 8,
+      "event_id": "evt_qa_withdraw_1",
+      "anon_id": "usr_qa_test_001",
+      "event_name": "withdraw_virtual",
+      "timestamp_utc": "2026-12-18T18:05:00.000Z",
+      "tz_offset_minutes": 330,
+      "platform": "web",
+      "app_version": "1.0.0",
+      "is_offline_queued": 0,
+      "properties_json": "{\"amount_virtual\":50,\"remaining_balance\":100}",
+      "received_at_utc": "2026-12-14T20:30:21.753Z"
+    },
+    {
+      "id": 9,
+      "event_id": "evt_qa_offline_1",
+      "anon_id": "usr_qa_test_001",
+      "event_name": "app_open",
+      "timestamp_utc": "2026-12-16T07:30:00.000Z",
+      "tz_offset_minutes": 330,
+      "platform": "web",
+      "app_version": "1.0.0",
+      "is_offline_queued": 1,
+      "properties_json": "{\"returning_user\":true}",
+      "received_at_utc": "2026-12-14T20:30:21.760Z"
+    }
+  ]
+}

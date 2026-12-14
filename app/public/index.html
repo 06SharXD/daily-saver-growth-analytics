@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Saver — Virtual Savings Streak & Growth Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="text/javascript">
+    (function(f,b){if(!b.__SV){var e,g,i,h;window.mixpanel=b;b._i=[];b.init=function(e,f,c){function g(a,d){var b=d.split(".");2==b.length&&(a=a[b[0]],d=b[1]);a[d]=function(){a.push([d].concat(Array.prototype.slice.call(arguments,0)))}}var a=b;"undefined"!==typeof c?a=b[c]=[]:c="mixpanel";a.people=a.people||[];a.toString=function(a){var d="mixpanel";"mixpanel"!==c&&(d+="."+c);a||(d+=" (stub)");return d};a.people.toString=function(){return a.toString(1)+".people (stub)"};i="disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split(" ");for(h=0;h<i.length;h++)g(a,i[h]);var j="set set_once union unset remove delete".split(" ");a.get_group=function(){function b(c){d[c]=function(){call2_args=arguments;call2=[c].concat(Array.prototype.slice.call(call2_args,0));a.push([e,call2])}}for(var d={},e=["get_group"].concat(Array.prototype.slice.call(arguments,0)),c=0;c<j.length;c++)b(j[c]);return d};b._i.push([e,f,c])};b.__SV=1.2;e=f.createElement("script");e.type="text/javascript";e.async=!0;e.src="undefined"!==typeof MIXPANEL_CUSTOM_LIB_URL?MIXPANEL_CUSTOM_LIB_URL:"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js";g=f.getElementsByTagName("script")[0];g.parentNode.insertBefore(e,g)}})(document,window.mixpanel||[]);
+  </script>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">₹</div>
+      <div>
+        <h1>Daily Saver</h1>
+        <span class="badge-pill">Virtual Habit Pilot • No Real Money</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="status-chip" id="mixpanelStatus">Mixpanel: Local SQLite Only</div>
+      <div class="status-chip online" id="networkStatus">Online</div>
+      <button class="btn btn-ghost" id="btnSettings">Mixpanel Token</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="notif-banner hidden" id="notifBanner">
+      <div class="notif-content">
+        <span class="notif-tag" id="notifVariantTag">Experiment Nudge</span>
+        <p id="notifMessage">Keep your saving streak alive!</p>
+      </div>
+      <div class="notif-actions">
+        <button class="btn btn-primary btn-sm" id="btnNotifClick">Save Now</button>
+        <button class="btn btn-ghost btn-sm" id="btnNotifDismiss">Dismiss</button>
+      </div>
+    </section>
+
+    <section class="card hero-card" id="signupCard">
+      <div class="hero-copy">
+        <span class="eyebrow">BUILD A DAILY MICRO-SAVING HABIT</span>
+        <h2>Turn ₹50/day into an unstoppable streak.</h2>
+        <p>
+          100% virtual savings tracker built for growth analytics &amp; notification A/B testing.
+          No real money, no personal data — only an anonymous ID.
+        </p>
+        <div class="goal-picker">
+          <label for="goalInput">Daily Virtual Goal (₹)</label>
+          <div class="goal-row">
+            <input type="number" id="goalInput" value="100" min="10" max="5000" step="10" />
+            <button class="btn btn-primary" id="btnSignup">Start Virtual Streak</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="stat-preview">
+          <div class="flame-icon">🔥</div>
+          <div class="preview-num">7-Day</div>
+          <div class="preview-label">Target Habit Loop</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-grid hidden" id="appDashboard">
+      <div class="card vault-card">
+        <div class="card-header">
+          <div>
+            <span class="label-muted">Virtual Vault Balance</span>
+            <div class="balance-amount" id="balanceDisplay">₹0</div>
+          </div>
+          <div class="streak-badge" id="streakBadge">
+            <span class="flame">🔥</span>
+            <span id="streakCount">0</span>
+            <span class="streak-unit">day streak</span>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Daily Goal: <strong id="goalDisplay">₹100</strong></span>
+            <span>Longest Streak: <strong id="longestStreakDisplay">0 days</strong></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="goalProgressFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="quick-amounts">
+          <button class="chip-btn" data-amt="50">+ ₹50</button>
+          <button class="chip-btn" data-amt="100">+ ₹100</button>
+          <button class="chip-btn" data-amt="250">+ ₹250</button>
+          <button class="chip-btn" data-amt="500">+ ₹500</button>
+        </div>
+
+        <div class="action-row">
+          <input type="number" id="customAmount" value="100" min="1" placeholder="Virtual amount" />
+          <button class="btn btn-primary" id="btnDeposit">Deposit Virtual</button>
+          <button class="btn btn-danger-outline" id="btnWithdraw">Withdraw</button>
+        </div>
+
+        <div class="meta-footer">
+          <span>Anon ID: <code id="anonIdDisplay">—</code></span>
+          <span>Arm: <code id="armDisplay">—</code></span>
+          <span>Sim Date: <code id="simDateDisplay">—</code></span>
+        </div>
+      </div>
+
+      <div class="card controls-card">
+        <h3>Notification &amp; Streak Simulator</h3>
+        <p class="subtext">Test notification variants, simulate multi-day streaks, and inspect offline event queuing.</p>
+
+        <div class="control-group">
+          <button class="btn btn-secondary" id="btnTriggerNotif">Trigger Experiment Nudge</button>
+          <button class="btn btn-ghost" id="btnNextDay">Advance +1 Day</button>
+          <button class="btn btn-ghost" id="btnSkip2Days">Skip +2 Days (Break Streak)</button>
+        </div>
+
+        <div class="toggle-row">
+          <label class="switch-label">
+            <input type="checkbox" id="notifOptInToggle" checked />
+            <span>Notifications Enabled (Guardrail: Opt-out)</span>
+          </label>
+          <label class="switch-label">
+            <input type="checkbox" id="simulateOfflineToggle" />
+            <span>Simulate Offline Mode (Queue Events)</span>
+          </label>
+        </div>
+
+        <div class="mini-counts" id="eventCountsGrid"></div>
+      </div>
+
+      <div class="card telemetry-card">
+        <div class="card-header">
+          <div>
+            <h3>Live Event Telemetry (SQLite + Mixpanel)</h3>
+            <p class="subtext">Every user action validates against the tracking plan and logs to SQLite + Mixpanel.</p>
+          </div>
+          <div class="telemetry-actions">
+            <button class="btn btn-ghost btn-sm" id="btnRefreshEvents">Refresh</button>
+            <a class="btn btn-ghost btn-sm" href="/api/export/events" target="_blank">Export JSON</a>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="event-table">
+            <thead>
+              <tr>
+                <th>Event Name</th>
+                <th>Timestamp (UTC)</th>
+                <th>Offline?</th>
+                <th>Properties</th>
+              </tr>
+            </thead>
+            <tbody id="eventTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="settingsModal">
+    <div class="modal-card">
+      <h3>Configure Mixpanel Project Token</h3>
+      <p class="subtext">Paste your Mixpanel Free Tier Project Token to stream live events alongside SQLite.</p>
+      <input type="text" id="mixpanelTokenInput" placeholder="e.g. a1b2c3d4e5f6..." />
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnSaveToken">Save &amp; Init</button>
+        <button class="btn btn-ghost" id="btnCloseModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

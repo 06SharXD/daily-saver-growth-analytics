@@ -1,0 +1,17 @@
+{
+  "name": "daily-saver-app",
+  "version": "1.0.0",
+  "description": "Daily Saver virtual savings habit web app instrumented with Mixpanel JS SDK and local SQLite event logging.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --experimental-sqlite server.js",
+    "dev": "node --experimental-sqlite server.js",
+    "test": "node --experimental-sqlite ../event-qa/qa_suite.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
