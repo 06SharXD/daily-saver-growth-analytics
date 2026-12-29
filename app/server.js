@@ -111,11 +111,14 @@ function createApp(options = {}) {
     const nowUtc = new Date().toISOString();
     const arm = assignExperimentArm(anonId);
     const goal = Number(req.body?.daily_goal_virtual) > 0 ? Number(req.body.daily_goal_virtual) : 100;
+    const consentGiven = req.body?.consent_given ? 1 : 0;
+    const consentAt = consentGiven ? nowUtc : null;
+    const isTest = req.body?.is_test ? 1 : 0;
 
     db.prepare(`
-      INSERT INTO users (anon_id, created_at_utc, experiment_arm, daily_goal_virtual)
-      VALUES (?, ?, ?, ?)
-    `).run(anonId, nowUtc, arm, goal);
+      INSERT INTO users (anon_id, created_at_utc, experiment_arm, daily_goal_virtual, consent_given, consent_at_utc, is_test)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `).run(anonId, nowUtc, arm, goal, consentGiven, consentAt, isTest);
 
     const created = db.prepare('SELECT * FROM users WHERE anon_id = ?').get(anonId);
     return res.status(201).json({ user: created, is_new: true });
@@ -216,6 +219,7 @@ function createApp(options = {}) {
       platform = 'web',
       app_version = '1.0.0',
       is_offline_queued = false,
+      is_test = false,
       properties = {},
     } = req.body;
 
@@ -224,11 +228,14 @@ function createApp(options = {}) {
       return res.status(200).json({ status: 'duplicate_ignored', event_id });
     }
 
+    const userRow = db.prepare('SELECT is_test FROM users WHERE anon_id = ?').get(anon_id);
+    const testFlag = is_test || (userRow && userRow.is_test === 1) ? 1 : 0;
+
     db.prepare(`
       INSERT INTO events (
         event_id, anon_id, event_name, timestamp_utc, tz_offset_minutes,
-        platform, app_version, is_offline_queued, properties_json, received_at_utc
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        platform, app_version, is_offline_queued, is_test, properties_json, received_at_utc
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       event_id,
       anon_id,
@@ -238,6 +245,7 @@ function createApp(options = {}) {
       platform,
       app_version,
       is_offline_queued ? 1 : 0,
+      testFlag,
       JSON.stringify(properties),
       new Date().toISOString()
     );
@@ -247,14 +255,40 @@ function createApp(options = {}) {
 
   app.get('/api/events', (req, res) => {
     const limit = Math.min(Number(req.query.limit) || 50, 500);
-    const rows = db.prepare('SELECT * FROM events ORDER BY id DESC LIMIT ?').all(limit);
-    const counts = db.prepare('SELECT event_name, COUNT(*) as count FROM events GROUP BY event_name ORDER BY count DESC').all();
+    const excludeTest = req.query.exclude_test === '1';
+    const whereClause = excludeTest ? 'WHERE is_test = 0' : '';
+    const rows = db.prepare(`SELECT * FROM events ${whereClause} ORDER BY id DESC LIMIT ?`).all(limit);
+    const counts = db.prepare(`SELECT event_name, COUNT(*) as count FROM events ${whereClause} GROUP BY event_name ORDER BY count DESC`).all();
     res.json({ events: rows, counts });
   });
 
-  app.get('/api/export/events', (_req, res) => {
-    const rows = db.prepare('SELECT * FROM events ORDER BY id ASC').all();
-    res.json({ exported_at_utc: new Date().toISOString(), count: rows.length, events: rows });
+  app.get('/api/export/events', (req, res) => {
+    const excludeTest = req.query.exclude_test === '1';
+    const whereClause = excludeTest ? 'WHERE is_test = 0' : '';
+    const rows = db.prepare(`SELECT * FROM events ${whereClause} ORDER BY id ASC`).all();
+    const users = db.prepare(`SELECT anon_id, created_at_utc, experiment_arm, daily_goal_virtual, balance_virtual, current_streak, longest_streak, last_deposit_date, notifications_enabled, consent_given, is_test FROM users ${excludeTest ? 'WHERE is_test = 0' : ''} ORDER BY created_at_utc ASC`).all();
+    res.json({ exported_at_utc: new Date().toISOString(), exclude_test: excludeTest, user_count: users.length, count: rows.length, users, events: rows });
+  });
+
+  app.post('/api/feedback', (req, res) => {
+    const { anon_id = null, rating = null, message } = req.body || {};
+    if (typeof message !== 'string' || message.trim().length < 2) {
+      return res.status(400).json({ error: 'Feedback message is required' });
+    }
+    const cleanRating = Number.isInteger(Number(rating)) && Number(rating) >= 1 && Number(rating) <= 5 ? Number(rating) : null;
+    const createdAt = new Date().toISOString();
+    db.prepare('INSERT INTO feedback (anon_id, rating, message, created_at_utc) VALUES (?, ?, ?, ?)').run(
+      anon_id,
+      cleanRating,
+      message.trim().slice(0, 1000),
+      createdAt
+    );
+    return res.status(201).json({ status: 'saved', created_at_utc: createdAt });
+  });
+
+  app.get('/api/feedback', (_req, res) => {
+    const rows = db.prepare('SELECT id, anon_id, rating, message, created_at_utc FROM feedback ORDER BY id DESC LIMIT 100').all();
+    res.json({ count: rows.length, feedback: rows });
   });
 
   return { app, db };

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Saver — Virtual Savings Streak & Growth Analytics</title>
+  <title>Daily Saver — Virtual Savings Streak</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,28 +13,31 @@
   </script>
 </head>
 <body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
 
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">₹</div>
       <div>
         <h1>Daily Saver</h1>
-        <span class="badge-pill">Virtual Habit Pilot • No Real Money</span>
+        <span class="badge-pill">100% Virtual Currency • Pilot</span>
       </div>
     </div>
     <div class="topbar-actions">
-      <div class="status-chip" id="mixpanelStatus">Mixpanel: Local SQLite Only</div>
       <div class="status-chip online" id="networkStatus">Online</div>
-      <button class="btn btn-ghost" id="btnSettings">Mixpanel Token</button>
+      <button class="btn btn-ghost btn-sm" id="btnOpenFeedback">Feedback</button>
+      <button class="btn btn-ghost btn-sm" id="btnToggleDev">QA / Dev</button>
     </div>
   </header>
 
   <main class="container">
     <section class="notif-banner hidden" id="notifBanner">
       <div class="notif-content">
-        <span class="notif-tag" id="notifVariantTag">Experiment Nudge</span>
+        <span class="notif-tag" id="notifVariantTag">Daily Nudge</span>
         <p id="notifMessage">Keep your saving streak alive!</p>
       </div>
       <div class="notif-actions">
@@ -45,25 +48,50 @@
 
     <section class="card hero-card" id="signupCard">
       <div class="hero-copy">
-        <span class="eyebrow">BUILD A DAILY MICRO-SAVING HABIT</span>
+        <span class="eyebrow">5-DAY VIRTUAL HABIT CHALLENGE</span>
         <h2>Turn ₹50/day into an unstoppable streak.</h2>
         <p>
-          100% virtual savings tracker built for growth analytics &amp; notification A/B testing.
-          No real money, no personal data — only an anonymous ID.
+          Build a daily saving habit in 2 minutes a day. Uses virtual ₹ only — no real money,
+          no bank details, and no phone number required.
         </p>
+
         <div class="goal-picker">
-          <label for="goalInput">Daily Virtual Goal (₹)</label>
+          <label for="goalInput">Choose your daily virtual goal (₹)</label>
+          <div class="preset-goals">
+            <button type="button" class="chip-btn goal-preset" data-goal="50">₹50</button>
+            <button type="button" class="chip-btn goal-preset active" data-goal="100">₹100</button>
+            <button type="button" class="chip-btn goal-preset" data-goal="200">₹200</button>
+            <button type="button" class="chip-btn goal-preset" data-goal="500">₹500</button>
+          </div>
           <div class="goal-row">
-            <input type="number" id="goalInput" value="100" min="10" max="5000" step="10" />
+            <input type="number" id="goalInput" value="100" min="10" max="5000" step="10" aria-label="Daily virtual goal" />
             <button class="btn btn-primary" id="btnSignup">Start Virtual Streak</button>
           </div>
         </div>
+
+        <div class="consent-box">
+          <label class="consent-label">
+            <input type="checkbox" id="consentCheckbox" />
+            <span>
+              <strong>Privacy &amp; Tracking Notice:</strong> This app assigns you an anonymous ID
+              (<code>usr_*</code>) and logs 8 usage events (opens, deposits, streaks, reminders) to
+              Mixpanel and SQLite. Zero personal or financial data is collected. I agree to participate.
+            </span>
+          </label>
+        </div>
       </div>
+
       <div class="hero-visual">
         <div class="stat-preview">
-          <div class="flame-icon">🔥</div>
-          <div class="preview-num">7-Day</div>
-          <div class="preview-label">Target Habit Loop</div>
+          <div class="flame-ring">
+            <span class="flame-icon">🔥</span>
+          </div>
+          <div class="preview-num">5-Day</div>
+          <div class="preview-label">Virtual Habit Loop</div>
+          <div class="preview-pills">
+            <span>Virtual ₹ Only</span>
+            <span>Anonymous ID</span>
+          </div>
         </div>
       </div>
     </section>
@@ -85,7 +113,7 @@
         <div class="progress-wrap">
           <div class="progress-meta">
             <span>Daily Goal: <strong id="goalDisplay">₹100</strong></span>
-            <span>Longest Streak: <strong id="longestStreakDisplay">0 days</strong></span>
+            <span>Best Streak: <strong id="longestStreakDisplay">0 days</strong></span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="goalProgressFill" style="width: 0%"></div>
@@ -93,58 +121,100 @@
         </div>
 
         <div class="quick-amounts">
-          <button class="chip-btn" data-amt="50">+ ₹50</button>
-          <button class="chip-btn" data-amt="100">+ ₹100</button>
-          <button class="chip-btn" data-amt="250">+ ₹250</button>
-          <button class="chip-btn" data-amt="500">+ ₹500</button>
+          <button type="button" class="chip-btn amt-chip" data-amt="50">+ ₹50</button>
+          <button type="button" class="chip-btn amt-chip active" data-amt="100">+ ₹100</button>
+          <button type="button" class="chip-btn amt-chip" data-amt="250">+ ₹250</button>
+          <button type="button" class="chip-btn amt-chip" data-amt="500">+ ₹500</button>
         </div>
 
         <div class="action-row">
-          <input type="number" id="customAmount" value="100" min="1" placeholder="Virtual amount" />
-          <button class="btn btn-primary" id="btnDeposit">Deposit Virtual</button>
+          <input type="number" id="customAmount" value="100" min="1" placeholder="Virtual amount" aria-label="Virtual amount" />
+          <button class="btn btn-primary" id="btnDeposit">Save Virtual ₹</button>
           <button class="btn btn-danger-outline" id="btnWithdraw">Withdraw</button>
         </div>
 
+        <div class="user-prefs">
+          <label class="switch-label">
+            <input type="checkbox" id="notifOptInToggle" checked />
+            <span>Daily habit reminders enabled</span>
+          </label>
+        </div>
+
         <div class="meta-footer">
-          <span>Anon ID: <code id="anonIdDisplay">—</code></span>
-          <span>Arm: <code id="armDisplay">—</code></span>
-          <span>Sim Date: <code id="simDateDisplay">—</code></span>
+          <span>ID: <code id="anonIdDisplay">—</code></span>
+          <span class="dev-only hidden" id="armMeta">Arm: <code id="armDisplay">—</code></span>
+          <span class="dev-only hidden" id="simDateMeta">Sim Date: <code id="simDateDisplay">—</code></span>
         </div>
       </div>
 
-      <div class="card controls-card">
-        <h3>Notification &amp; Streak Simulator</h3>
-        <p class="subtext">Test notification variants, simulate multi-day streaks, and inspect offline event queuing.</p>
+      <div class="card habit-card">
+        <h3>How Today Works</h3>
+        <p class="subtext">Log one virtual deposit per day to keep your streak alive. Takes under 30 seconds.</p>
+        <div class="habit-steps">
+          <div class="habit-step">
+            <span class="step-dot">1</span>
+            <div>
+              <strong>Pick an amount</strong>
+              <p>Tap a quick chip or type any virtual ₹ amount.</p>
+            </div>
+          </div>
+          <div class="habit-step">
+            <span class="step-dot">2</span>
+            <div>
+              <strong>Build your streak</strong>
+              <p>Save on consecutive days to grow your streak counter.</p>
+            </div>
+          </div>
+          <div class="habit-step">
+            <span class="step-dot">3</span>
+            <div>
+              <strong>Share honest feedback</strong>
+              <p>Tell us what felt confusing or helpful anytime.</p>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-ghost full-width" id="btnFeedbackCard">Share Quick Feedback</button>
+      </div>
+
+      <div class="card controls-card dev-only hidden" id="devControlsCard">
+        <div class="dev-header">
+          <div>
+            <h3>QA &amp; Experiment Simulator</h3>
+            <p class="subtext">Test notification arms, multi-day streaks, and offline event queuing.</p>
+          </div>
+          <div class="status-chip" id="mixpanelStatus">Mixpanel: Local Only</div>
+        </div>
 
         <div class="control-group">
-          <button class="btn btn-secondary" id="btnTriggerNotif">Trigger Experiment Nudge</button>
-          <button class="btn btn-ghost" id="btnNextDay">Advance +1 Day</button>
-          <button class="btn btn-ghost" id="btnSkip2Days">Skip +2 Days (Break Streak)</button>
+          <button class="btn btn-secondary btn-sm" id="btnTriggerNotif">Trigger Nudge</button>
+          <button class="btn btn-ghost btn-sm" id="btnNextDay">+1 Day</button>
+          <button class="btn btn-ghost btn-sm" id="btnSkip2Days">+2 Days (Break)</button>
+          <button class="btn btn-ghost btn-sm" id="btnSettings">Mixpanel Token</button>
         </div>
 
         <div class="toggle-row">
           <label class="switch-label">
-            <input type="checkbox" id="notifOptInToggle" checked />
-            <span>Notifications Enabled (Guardrail: Opt-out)</span>
-          </label>
-          <label class="switch-label">
             <input type="checkbox" id="simulateOfflineToggle" />
             <span>Simulate Offline Mode (Queue Events)</span>
+          </label>
+          <label class="switch-label">
+            <input type="checkbox" id="testSessionToggle" />
+            <span>Mark Events as Test (Exclude from Pilot Export)</span>
           </label>
         </div>
 
         <div class="mini-counts" id="eventCountsGrid"></div>
       </div>
 
-      <div class="card telemetry-card">
+      <div class="card telemetry-card dev-only hidden" id="devTelemetryCard">
         <div class="card-header">
           <div>
             <h3>Live Event Telemetry (SQLite + Mixpanel)</h3>
-            <p class="subtext">Every user action validates against the tracking plan and logs to SQLite + Mixpanel.</p>
+            <p class="subtext">Events validate against the tracking plan before saving.</p>
           </div>
           <div class="telemetry-actions">
             <button class="btn btn-ghost btn-sm" id="btnRefreshEvents">Refresh</button>
-            <a class="btn btn-ghost btn-sm" href="/api/export/events" target="_blank">Export JSON</a>
+            <a class="btn btn-ghost btn-sm" href="/api/export/events?exclude_test=1" target="_blank">Export Pilot JSON</a>
           </div>
         </div>
         <div class="table-wrap">
@@ -154,6 +224,7 @@
                 <th>Event Name</th>
                 <th>Timestamp (UTC)</th>
                 <th>Offline?</th>
+                <th>Test?</th>
                 <th>Properties</th>
               </tr>
             </thead>
@@ -164,14 +235,40 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <span>Daily Saver Pilot • Virtual ₹ Only • Anonymous IDs</span>
+    <button class="link-btn" id="btnFooterFeedback">Report an issue or give feedback</button>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
   <div class="modal hidden" id="settingsModal">
     <div class="modal-card">
-      <h3>Configure Mixpanel Project Token</h3>
+      <h3>Mixpanel Project Token</h3>
       <p class="subtext">Paste your Mixpanel Free Tier Project Token to stream live events alongside SQLite.</p>
       <input type="text" id="mixpanelTokenInput" placeholder="e.g. a1b2c3d4e5f6..." />
       <div class="modal-actions">
-        <button class="btn btn-primary" id="btnSaveToken">Save &amp; Init</button>
         <button class="btn btn-ghost" id="btnCloseModal">Close</button>
+        <button class="btn btn-primary" id="btnSaveToken">Save &amp; Init</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="feedbackModal">
+    <div class="modal-card">
+      <h3>Quick Pilot Feedback</h3>
+      <p class="subtext">What worked, what confused you, or what made you stop? No personal info needed.</p>
+      <div class="rating-row" id="ratingRow">
+        <button type="button" class="rate-btn" data-rate="1">1</button>
+        <button type="button" class="rate-btn" data-rate="2">2</button>
+        <button type="button" class="rate-btn" data-rate="3">3</button>
+        <button type="button" class="rate-btn" data-rate="4">4</button>
+        <button type="button" class="rate-btn active" data-rate="5">5</button>
+      </div>
+      <textarea id="feedbackText" rows="3" placeholder="Write a quick note..."></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnCloseFeedback">Cancel</button>
+        <button class="btn btn-primary" id="btnSubmitFeedback">Send Feedback</button>
       </div>
     </div>
   </div>

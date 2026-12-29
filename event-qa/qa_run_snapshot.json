@@ -84,8 +84,9 @@
       "platform": "web",
       "app_version": "1.0.0",
       "is_offline_queued": 0,
+      "is_test": 0,
       "properties_json": "{\"returning_user\":false,\"experiment_arm\":\"control\"}",
-      "received_at_utc": "2026-12-14T20:30:21.723Z"
+      "received_at_utc": "2026-12-29T20:20:50.130Z"
     },
     {
       "id": 2,
@@ -97,8 +98,9 @@
       "platform": "web",
       "app_version": "1.0.0",
       "is_offline_queued": 0,
+      "is_test": 0,
       "properties_json": "{\"daily_goal_virtual\":100,\"experiment_arm\":\"control\"}",
-      "received_at_utc": "2026-12-14T20:30:21.727Z"
+      "received_at_utc": "2026-12-29T20:20:50.134Z"
     },
     {
       "id": 3,
@@ -110,8 +112,9 @@
       "platform": "web",
       "app_version": "1.0.0",
       "is_offline_queued": 0,
+      "is_test": 0,
       "properties_json": "{\"amount_virtual\":100}",
-      "received_at_utc": "2026-12-14T20:30:21.733Z"
+      "received_at_utc": "2026-12-29T20:20:50.141Z"
     },
     {
       "id": 4,
@@ -123,8 +126,9 @@
       "platform": "web",
       "app_version": "1.0.0",
       "is_offline_queued": 0,
+      "is_test": 0,
       "properties_json": "{\"streak_count\":1,\"amount_virtual\":100}",
-      "received_at_utc": "2026-12-14T20:30:21.736Z"
+      "received_at_utc": "2026-12-29T20:20:50.144Z"
     },
     {
       "id": 5,
@@ -136,8 +140,9 @@
       "platform": "web",
       "app_version": "1.0.0",
       "is_offline_queued": 0,
+      "is_test": 0,
       "properties_json": "{\"previous_streak\":1,\"reset_to\":1}",
-      "received_at_utc": "2026-12-14T20:30:21.741Z"
+      "received_at_utc": "2026-12-29T20:20:50.151Z"
     },
     {
       "id": 6,
@@ -149,8 +154,9 @@
       "platform": "web",
       "app_version": "1.0.0",
       "is_offline_queued": 0,
+      "is_test": 0,
       "properties_json": "{\"variant\":\"streak_reminder\",\"channel\":\"in_app\",\"notification_id\":\"n_1\"}",
-      "received_at_utc": "2026-12-14T20:30:21.745Z"
+      "received_at_utc": "2026-12-29T20:20:50.155Z"
     },
     {
       "id": 7,
@@ -162,8 +168,9 @@
       "platform": "web",
       "app_version": "1.0.0",
       "is_offline_queued": 0,
+      "is_test": 0,
       "properties_json": "{\"variant\":\"streak_reminder\",\"channel\":\"in_app\",\"notification_id\":\"n_1\"}",
-      "received_at_utc": "2026-12-14T20:30:21.749Z"
+      "received_at_utc": "2026-12-29T20:20:50.159Z"
     },
     {
       "id": 8,
@@ -175,8 +182,9 @@
       "platform": "web",
       "app_version": "1.0.0",
       "is_offline_queued": 0,
+      "is_test": 0,
       "properties_json": "{\"amount_virtual\":50,\"remaining_balance\":100}",
-      "received_at_utc": "2026-12-14T20:30:21.753Z"
+      "received_at_utc": "2026-12-29T20:20:50.164Z"
     },
     {
       "id": 9,
@@ -188,8 +196,9 @@
       "platform": "web",
       "app_version": "1.0.0",
       "is_offline_queued": 1,
+      "is_test": 0,
       "properties_json": "{\"returning_user\":true}",
-      "received_at_utc": "2026-12-14T20:30:21.760Z"
+      "received_at_utc": "2026-12-29T20:20:50.170Z"
     }
   ]
 }

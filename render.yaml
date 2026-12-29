@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: daily-saver-pilot
+    runtime: node
+    plan: free
+    rootDir: app
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: MIXPANEL_TOKEN
+        sync: false
+      - key: DB_PATH
+        value: ./daily_saver.db

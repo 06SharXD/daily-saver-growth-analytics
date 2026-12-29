@@ -19,6 +19,11 @@ A full-stack product analytics portfolio project built for a **Growth / Product 
 - `dashboard/` — `Experiment_Insight_Tracker.xlsx` + standalone Chart.js dashboard
 - `docs/` — `2_Week_Execution_Plan.md`, `One_Page_PM_Insights_Summary.md`, `Gaps_Assessment.md`
 
+## Real-User Pilot (Ready for 7-Day Run)
+- **Live App Readiness:** Includes an explicit privacy & tracking consent gate (`usr_*` anonymous IDs, virtual `₹` only), an in-app feedback modal (`POST /api/feedback`), `is_test` tagging to separate QA/test sessions from real users (`GET /api/export/events?exclude_test=1`), and a `render.yaml` blueprint for free-tier Node hosting.
+- **Pilot Kit (`data/real_pilot/`):** `invite_log.csv`, `user_conversations.md`, `one_page_spec.md`, and `decision_memo.md` are ready to record real observations once live users are invited.
+- **Status:** Engineering & QA complete (`12/12` automated event checks passing). Real-user numbers will be added here only after the 7-day pilot is run.
+
 ## Quick Start (Clean Machine)
 ```bash
 cd app
@@ -26,3 +31,8 @@ npm install
 npm start
 # Open http://localhost:3000
 ```
+
+## Free-Tier Deployment (Render)
+1. Push this repo to GitHub and create a **Web Service** on Render using `render.yaml` (Node 22, root directory `app`).
+2. Add your Mixpanel Free Tier project token as `MIXPANEL_TOKEN` in Render environment variables.
+3. Verify `/api/health` returns `{"ok":true}` and confirm events arrive in Mixpanel Live View.
