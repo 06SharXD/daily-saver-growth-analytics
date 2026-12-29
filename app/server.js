@@ -92,7 +92,8 @@ function createApp(options = {}) {
   app.get('/api/config', (_req, res) => {
     res.json({
       mixpanelToken: process.env.MIXPANEL_TOKEN || '',
-      appVersion: '1.0.0',
+      mixpanelApiHost: process.env.MIXPANEL_API_HOST || 'https://api-eu.mixpanel.com',
+      appVersion: '1.1.0',
       experimentArms: EXPERIMENT_ARMS,
     });
   });

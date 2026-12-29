@@ -47,10 +47,12 @@
     el('btnToggleDev').textContent = state.devMode ? 'Hide QA' : 'QA / Dev';
   }
 
-  function initMixpanel(token) {
+  function initMixpanel(token, apiHost) {
     if (!token || !window.mixpanel) return;
     try {
-      window.mixpanel.init(token, { track_pageview: false, persistence: 'localStorage' });
+      const cfg = { track_pageview: false, persistence: 'localStorage' };
+      if (apiHost) cfg.api_host = apiHost;
+      window.mixpanel.init(token, cfg);
       state.mixpanelReady = true;
       window.mixpanel.register({ is_test: state.isTestSession });
       el('mixpanelStatus').textContent = 'Mixpanel: Connected';
@@ -217,7 +219,7 @@
     const cfgRes = await fetch('/api/config');
     const cfg = await cfgRes.json();
     const savedToken = localStorage.getItem(STORAGE_KEY_TOKEN) || cfg.mixpanelToken;
-    if (savedToken) initMixpanel(savedToken);
+    if (savedToken) initMixpanel(savedToken, cfg.mixpanelApiHost);
 
     const existingAnon = localStorage.getItem(STORAGE_KEY_ID);
     if (existingAnon) {

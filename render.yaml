@@ -12,5 +12,7 @@ services:
         value: 22.11.0
       - key: MIXPANEL_TOKEN
         sync: false
+      - key: MIXPANEL_API_HOST
+        value: https://api-eu.mixpanel.com
       - key: DB_PATH
         value: ./daily_saver.db
